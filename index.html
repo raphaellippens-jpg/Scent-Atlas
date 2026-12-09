@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101812">
+  <title>Scent Atlas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" data-view="dashboard"><span class="brand-mark">✳</span><span>SCENT <b>ATLAS</b><small>ENVIRONMENTAL SCENT DATABASE</small></span></a>
+  <nav id="nav">
+    <button data-view="dashboard" class="nav active">Overview</button>
+    <button data-view="samples" class="nav">Samples</button>
+    <button data-view="maps" class="nav">Maps & locations</button>
+  </nav>
+  <button class="primary compact" id="quickAdd">＋ New sample</button>
+</header>
+<main id="app">
+  <section id="dashboard" class="view active">
+    <div class="hero"><div><p class="eyebrow">FIELD NOTES · COLLECTION ARCHIVE</p><h1>Your scent library.<br><em>Mapped and catalogued.</em></h1><p class="muted">Keep track of environmental samples, their origins, storage and placement.</p><div class="hero-actions"><button class="primary" data-action="new-sample">＋ Register a sample</button><button class="secondary" data-action="new-map">＋ Create a map</button></div></div><div class="hero-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orb">✳</div><span class="orbit-label l1">FIELD / 01</span><span class="orbit-label l2">OBSERVE · RECORD</span></div></div>
+    <div class="stats" id="stats"></div>
+    <div class="section-head"><div><p class="eyebrow">YOUR ARCHIVE</p><h2>Recent samples</h2></div><button class="text-btn" data-view="samples">View all →</button></div>
+    <div id="recentSamples" class="sample-grid"></div>
+    <div class="section-head"><div><p class="eyebrow">SPATIAL INDEX</p><h2>Your maps</h2></div><button class="text-btn" data-view="maps">View all →</button></div>
+    <div id="recentMaps" class="map-grid"></div>
+  </section>
+
+  <section id="samples" class="view">
+    <div class="page-head"><div><p class="eyebrow">DATABASE / INVENTORY</p><h1>Samples</h1><p class="muted">Every vial gets its own record and history.</p></div><button class="primary" data-action="new-sample">＋ New sample</button></div>
+    <div class="toolbar"><input id="sampleSearch" placeholder="Search ID, name, material, location…"><select id="sortBy"><option value="date-desc">Date · newest first</option><option value="date-asc">Date · oldest first</option><option value="material-asc">Material · A–Z</option><option value="material-desc">Material · Z–A</option><option value="name-asc">Name · A–Z</option><option value="name-desc">Name · Z–A</option><option value="location-asc">Location · A–Z</option><option value="location-desc">Location · Z–A</option><option value="id-asc">ID · ascending</option></select><select id="materialFilter"><option value="">All materials</option></select></div>
+    <div id="sampleTable" class="table-wrap"></div>
+  </section>
+
+  <section id="maps" class="view">
+    <div class="page-head"><div><p class="eyebrow">SPATIAL INDEX / AREAS</p><h1>Maps & locations</h1><p class="muted">Draw custom areas, divide them into subdivisions and connect samples to places.</p></div><button class="primary" data-action="new-map">＋ Create map</button></div>
+    <div id="mapList" class="map-grid"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="modal" hidden><div class="modal" role="dialog" aria-modal="true"><div class="modal-head"><div><p class="eyebrow" id="modalEyebrow">SCENT ATLAS</p><h2 id="modalTitle">New record</h2></div><button class="icon-btn" id="closeModal" aria-label="Close">✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<footer>SCENT ATLAS <span>Local-first field archive · Data stays in this browser</span><button id="exportData" class="text-btn">Export backup</button><label class="text-btn import-label">Import backup<input type="file" id="importData" accept="application/json"></label></footer>
+<script src="app.js"></script>
+</body></html>
